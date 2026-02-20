@@ -261,7 +261,8 @@ export function initTheme() {
 }
 
 export async function loadData() {
-  const resp = await fetch('/data.json')
+  const base = import.meta.env.BASE_URL || '/'
+  const resp = await fetch(`${base}data.json`)
   _allPosts = await resp.json()
   _loaded = true
 }
