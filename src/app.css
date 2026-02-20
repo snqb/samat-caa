@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #0a0e1a;
+  --color-bg-elevated: #111827;
+  --color-bg-card: #161f33;
+  --color-bg-card-hover: #1c2744;
+  --color-border: #1e2d4a;
+  --color-border-subtle: #152038;
+
+  --color-text: #e8e0d8;
+  --color-text-secondary: #8a9ab5;
+  --color-text-muted: #4a5b78;
+
+  --color-amber: #e5a158;
+  --color-amber-glow: #e5a15833;
+  --color-lake: #4a90d9;
+  --color-lake-deep: #2563eb;
+  --color-felt: #c45c4a;
+  --color-steppe: #3fb950;
+  --color-violet: #a78bfa;
+  --color-rose: #f472b6;
+  --color-sky: #38bdf8;
+
+  --color-topic-history: #e5a158;
+  --color-topic-geopolitics: #4a90d9;
+  --color-topic-politics: #a78bfa;
+  --color-topic-economics: #3fb950;
+  --color-topic-identity: #f472b6;
+  --color-topic-culture: #38bdf8;
+  --color-topic-other: #4a5b78;
+}
+
+/* ── Light theme overrides ── */
+[data-theme="light"] {
+  --color-bg: #f8f6f3;
+  --color-bg-elevated: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f1efe9;
+  --color-border: #d8d3ca;
+  --color-border-subtle: #e8e4dc;
+
+  --color-text: #1a1612;
+  --color-text-secondary: #52493e;
+  --color-text-muted: #9a9084;
+
+  --color-amber: #b5792e;
+  --color-amber-glow: #b5792e22;
+  --color-lake: #2b6cb0;
+  --color-lake-deep: #1e4e8c;
+  --color-felt: #b04a3a;
+  --color-steppe: #2d8a3e;
+  --color-violet: #7c5bbf;
+  --color-rose: #c74080;
+  --color-sky: #1a8fcf;
+
+  --color-topic-history: #b5792e;
+  --color-topic-geopolitics: #2b6cb0;
+  --color-topic-politics: #7c5bbf;
+  --color-topic-economics: #2d8a3e;
+  --color-topic-identity: #c74080;
+  --color-topic-culture: #1a8fcf;
+  --color-topic-other: #9a9084;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/instrumentserif/v4/jizBRFtNs2ka5fCjZ4wnVGHQA26HmVQ.woff2") format("woff2");
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(74, 144, 217, 0.03) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(229, 161, 88, 0.03) 0%, transparent 50%),
+      var(--color-bg);
+  }
+
+  [data-theme="light"] body {
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(43, 108, 176, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(181, 121, 46, 0.04) 0%, transparent 50%),
+      var(--color-bg);
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+
+  [data-theme="light"] .card-shadow {
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  }
+}
